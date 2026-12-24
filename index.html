@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FINAL HUB | إدارة الأزمات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Poppins:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2fb;--card:#ffffff;--ink:#1d1a3a;--mute:#6e6a8c;--line:#e7e3f5;--soft:#efecfb;
+  --side:#221d52;--side2:#2e2768;--p:#6c5ce7;--p2:#8b7cf6;--pl:#dcd6fb;--pll:#ece9fd;
+  --g:#2fb171;--gl:#e2f6ec;--r:#e5534b;--rl:#fde7e6;--b:#3b8bea;--bl:#e3effd;--y:#f2a93b;
+  --sh:0 2px 4px rgba(40,30,110,.04),0 12px 30px -10px rgba(40,30,110,.14);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12102a;--card:#1b1838;--ink:#ecebf7;--mute:#a19dc2;--line:#2c2853;--soft:#24204a;--pl:#3a3378;--pll:#2a2560;
+  --gl:#143326;--rl:#3a1b1b;--bl:#16284a;--sh:0 12px 30px -10px rgba(0,0,0,.5);}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block}
+.layout{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:250px;flex:none;background:var(--side);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:26px 16px;overflow:hidden}
+.side::after{content:"";position:absolute;bottom:-40px;left:-30px;width:200px;height:200px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff' opacity='.05'%3E%3Cpath d='M12 3L1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.brand{text-align:center;margin-bottom:28px}
+.brand svg{width:54px;height:54px;margin:0 auto 4px}
+.brand b{font-family:"Poppins",system-ui,sans-serif;font-style:italic;font-weight:800;font-size:1.6rem;letter-spacing:.01em;direction:ltr;display:block}
+.brand b span{color:var(--p2)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-weight:600;font-size:.95rem;color:rgba(255,255,255,.82);text-align:right;transition:background .15s}
+.nav button svg{width:22px;height:22px;flex:none;opacity:.85}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.nav button.on{background:var(--p);color:#fff;box-shadow:0 8px 18px -6px rgba(108,92,231,.7)}
+.nav button.on svg{opacity:1}
+.motto{margin-top:auto;font-family:"Poppins",sans-serif;font-style:italic;font-weight:800;direction:ltr;text-align:center;font-size:1.15rem;opacity:.9;transform:rotate(-6deg);position:relative;z-index:1}
+.motto::after{content:"";display:block;width:110px;height:3px;margin:4px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#fff)}
+/* main */
+.main{flex:1;min-width:0;padding:18px 26px 40px}
+.topbar{display:flex;align-items:center;justify-content:flex-end;gap:14px;height:52px;margin-bottom:12px}
+.user{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pl);display:grid;place-items:center;color:var(--p);font-weight:700}
+.streak{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;color:var(--y);font-variant-numeric:tabular-nums}
+.streak svg{width:18px;height:18px}
+.streak.xp{color:var(--p)}
+.sep{width:1px;height:28px;background:var(--line)}
+/* hero */
+.hero{border-radius:26px;background:radial-gradient(500px 220px at 85% 20%,rgba(139,124,246,.45),transparent 70%),linear-gradient(120deg,#2a2266,#3b2f8f 55%,#5a49c9);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:28px 34px;position:relative;overflow:hidden;min-height:250px}
+.hero .sp1,.hero .sp2{position:absolute;color:rgba(255,255,255,.5)}
+.hero h1{margin:0;font-family:"Poppins",sans-serif;font-style:italic;font-weight:800;font-size:3.1rem;line-height:1.1;direction:ltr;text-align:right;letter-spacing:.01em}
+.hero h1 span{color:#b8adff;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.hero .sub{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:600;margin:10px 0 18px}
+.hero .sub svg{width:30px;height:30px}
+.search{position:relative;max-width:520px}
+.search input{width:100%;border:0;border-radius:16px;padding:14px 50px 14px 18px;background:#fff;color:#1d1a3a;font-size:.98rem;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.search input:focus{outline:3px solid rgba(184,173,255,.7)}
+.search svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#6e6a8c}
+.hero .art{width:100%;max-width:330px;justify-self:center}
+/* section */
+.shead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}
+.shead h2{display:flex;align-items:center;gap:10px;margin:0;font-size:1.3rem}
+.shead h2 svg{width:28px;height:28px;color:var(--p)}
+.pillbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:var(--pll);color:var(--p);border-radius:12px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.pillbtn:hover{background:var(--pl)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ucard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;transition:transform .15s}
+.ucard:hover{transform:translateY(-3px)}
+.uc-top{display:flex;align-items:flex-start;gap:12px}
+.ring{flex:none;width:74px;height:74px;position:relative}
+.ring svg{width:74px;height:74px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1rem;font-variant-numeric:tabular-nums}
+.uc-txt{flex:1;min-width:0}
+.uc-code{font-weight:700;font-size:1rem;direction:ltr;text-align:right}
+.uc-name{font-size:.86rem;color:var(--mute);line-height:1.5}
+.uc-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.uc-ic svg{width:26px;height:26px}
+.uc-meta{display:flex;align-items:center;gap:6px;font-size:.86rem;color:var(--mute)}
+.uc-meta svg{width:16px;height:16px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pl);color:var(--side);border-radius:12px;padding:10px;font-weight:700}
+@media (prefers-color-scheme:dark){.go{color:#fff}}
+.go:hover{background:var(--p);color:#fff}
+.row3{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:16px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.panel h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1.2rem}
+.panel h3 svg{width:26px;height:26px;color:var(--p)}
+.panel p{margin:0 0 14px;color:var(--mute);font-size:.92rem}
+.quick{background:linear-gradient(135deg,var(--pll),var(--card) 70%)}
+.quick .timer{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:120px;height:120px}
+.dark{display:inline-flex;align-items:center;gap:8px;background:var(--side);color:#fff;border-radius:99px;padding:12px 26px;font-weight:700}
+@media (prefers-color-scheme:dark){.dark{background:var(--p)}}
+.prog{display:flex;align-items:center;gap:18px}
+.prog .bigring{width:128px;height:128px;position:relative;flex:none}
+.prog .bigring svg{width:128px;height:128px;transform:rotate(-90deg)}
+.prog .bigring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.8rem;font-variant-numeric:tabular-nums}
+.legend{display:grid;gap:12px;flex:1}
+.legend div{display:flex;align-items:center;gap:8px;font-size:.88rem;white-space:nowrap}
+.legend i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none}
+.legend i svg{width:13px;height:13px}
+.legend b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.bank-row{display:flex;align-items:center;gap:10px}
+.tile{flex:1;border-radius:16px;padding:12px 6px;text-align:center;font-weight:600;font-size:.86rem;line-height:1.4}
+.tile svg{width:24px;height:24px;margin:0 auto 4px}
+.tile small{display:block;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.arrow{width:40px;height:40px;border-radius:50%;background:var(--side);color:#fff;display:grid;place-items:center;flex:none}
+@media (prefers-color-scheme:dark){.arrow{background:var(--p)}}
+.foot{color:var(--mute);font-size:.78rem;text-align:center;margin-top:30px}
+/* pages */
+.page-h{margin:4px 0 18px}
+.page-h h1{margin:0;font-size:1.6rem}
+.page-h p{margin:2px 0 0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-size:.86rem;font-weight:600}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.bq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.bq .t{font-weight:600}
+.bq .m{display:flex;gap:8px;margin-bottom:4px}
+.tag{font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--mute)}
+.tag.p{background:var(--pll);color:var(--p)}
+.ansline{margin-top:8px;display:none;border-right:3px solid var(--g);background:var(--gl);border-radius:4px 10px 10px 4px;padding:8px 12px;font-size:.9rem}
+.ansline b{color:var(--g);display:block}
+.bq.open .ansline{display:block}
+.show{font-size:.82rem;color:var(--p);font-weight:700;margin-top:6px}
+.empty{text-align:center;color:var(--mute);padding:40px}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.st b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.st span{color:var(--mute);font-size:.86rem}
+.ulist .ur{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.ur .n{width:34px;height:34px;border-radius:10px;background:var(--pll);color:var(--p);display:grid;place-items:center;font-weight:700;flex:none}
+.ur .nm{flex:1;min-width:0;font-weight:600}
+.ur .bar{flex:1.2;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.ur .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:99px}
+.ur .v{width:54px;text-align:left;font-weight:700;font-variant-numeric:tabular-nums}
+.setbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;max-width:640px}
+.setbox h3{margin:0 0 4px}
+.setbox p{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.setbox input,.setbox textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink)}
+.setbox textarea{height:70px;font-size:.78rem;direction:ltr;resize:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 18px;font-weight:700}
+.btn.p{background:var(--p);color:#fff}
+.btn.l{border:1px solid var(--line);background:var(--card)}
+.btn.l:hover{border-color:var(--p);color:var(--p)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus{outline:none}.btn:focus-visible,.opt:focus-visible,.go:focus-visible{outline:3px solid rgba(139,124,246,.55);outline-offset:2px}
+.brow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.msg{font-size:.86rem;font-weight:600;min-height:1.3em;margin-top:6px}
+/* quiz */
+.quiz{max-width:760px;margin:0 auto}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qtop .x{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.qtop .tt{flex:1;min-width:0}
+.qtop .tt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qtop .tt span{font-size:.82rem;color:var(--mute)}
+.qbar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:99px;transition:width .4s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--sh);animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.again{display:inline-flex;gap:6px;align-items:center;font-size:.78rem;font-weight:700;color:var(--r);background:var(--rl);border-radius:8px;padding:2px 10px;margin-bottom:10px}
+.qtext{font-size:1.25rem;font-weight:700;line-height:1.7;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:1rem;transition:border-color .12s,background .12s}
+.opt .k{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--mute)}
+.opts.tf .opt{justify-content:center;font-weight:700;padding:18px;font-size:1.08rem}
+.opts.tf .opt svg{width:24px;height:24px}
+.opt:hover:not(:disabled){border-color:var(--p2);background:var(--pll)}
+.opt.sel{border-color:var(--p);background:var(--pll)}
+.opt.sel .k{background:var(--p);color:#fff}
+.opt.ok{border-color:var(--g);background:var(--gl);color:var(--g);font-weight:600}
+.opt.ok .k{background:var(--g);color:#fff}
+.opt.bad{border-color:var(--r);background:var(--rl);color:var(--r);animation:nudge .3s}
+.opt.bad .k{background:var(--r);color:#fff}
+.opt.fade{opacity:.5}
+.opt:disabled{cursor:default}
+@keyframes nudge{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.verdict{margin-top:16px;border-radius:14px;padding:12px 14px;animation:rise .2s ease}
+.verdict.ok{background:var(--gl)}.verdict.bad{background:var(--rl)}
+.verdict b{display:flex;align-items:center;gap:6px}
+.verdict.ok b{color:var(--g)}.verdict.bad b{color:var(--r)}
+.verdict p{margin:3px 0 0;font-size:.93rem}
+.verdict .plus{margin-inline-start:auto;color:var(--p);font-size:.82rem}
+.qact{display:flex;justify-content:flex-end;margin-top:16px}
+.qact .btn{min-width:160px;padding:12px 20px}
+.kbd{color:var(--mute);font-size:.78rem;text-align:center;margin-top:12px}
+.result{text-align:center;max-width:560px;margin:0 auto}
+.result .bigring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.result .bigring svg{width:170px;height:170px;transform:rotate(-90deg)}
+.result .bigring b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem}
+.result h2{margin:0 0 4px}
+.result>p{color:var(--mute);margin:0 0 18px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.rgrid div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.rgrid b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.rgrid span{font-size:.8rem;color:var(--mute)}
+.lsn{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:.9rem}
+.lsn b{display:block;color:var(--g);font-size:.86rem}
+.ract{display:grid;gap:10px;margin-top:16px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:13px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.modal{position:fixed;inset:0;background:rgba(20,15,50,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.show{display:flex}
+.box{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:22px;border:1px solid var(--line)}
+.box h3{margin:0 0 6px}.box p{margin:0 0 12px;color:var(--mute)}
+/* responsive */
+@media (max-width:1150px){.cards{grid-template-columns:repeat(2,1fr)}.row3{grid-template-columns:1fr 1fr}.row3 .quick{grid-column:1/-1}}
+@media (max-width:860px){
+  .side{position:fixed;bottom:0;top:auto;right:0;left:0;width:auto;height:auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  .side::after,.brand,.motto{display:none}
+  .nav{flex-direction:row;justify-content:space-around;width:100%;gap:0}
+  .nav button{flex-direction:column;gap:2px;font-size:.66rem;padding:6px 4px;flex:1}
+  .nav button.hide-m{display:none}
+  .main{padding:12px 14px 96px}
+  .hero{grid-template-columns:1fr;padding:22px;min-height:0}.hero .art{display:none}.hero h1{font-size:2.3rem}
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  .row3{grid-template-columns:1fr}
+  .quick .timer{width:84px;height:84px;left:10px}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.qtext{font-size:1.1rem}.qcard{padding:18px}.topbar .streak.xp{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 64 64"><path d="M32 10L4 23l28 13 22-10.3V40h4V23L32 10z" fill="#8b7cf6"/><path d="M14 31v10c0 4 8 9 18 9s18-5 18-9V31L32 39 14 31z" fill="#fff"/></svg><b>FINAL <span>HUB</span></b></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="motto">You Got This!</div>
+</aside>
+<main class="main" id="main"></main>
+</div>
+<div class="confetti" id="conf"></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<script>
+
+const T=['صح','خطأ'];
+// [محاضرة, السؤال, الخيارات (T = صح/خطأ), رقم الإجابة الصحيحة, الشرح]
+const Q=[
+// ===== المحاضرة 1 =====
+[1,"كل مشكلة أزمة، وليست كل أزمة مشكلة.",T,1,"العكس: كل أزمة مشكلة وليست كل مشكلة أزمة (الخضيري، 1990). المشكلة باعث الأزمة ومقدمتها."],
+[1,"يرى كومبس أن القول الشائع «كل أزمة تحمل في طياتها فرصة» قول دقيق.",T,1,"يراه كومبس مبالغاً فيه وغير دقيق؛ الإدارة الحكيمة للأزمة هي التي تحمل الفرص."],
+[1,"الأزمة لا تعتمد فقط على وقوع الضرر الفعلي، بل على إدراك أصحاب المصلحة لوجود تهديد أو انتهاك لتوقعاتهم.",T,0,"من التنبيهات الختامية للمحاضرة الأولى: الطبيعة الإدراكية للأزمة."],
+[1,"ادعاء ممارسي العلاقات العامة بأنهم يواجهون أزمة كل يوم مبالغة.",T,0,"تؤكده فيرن-بانكس (2011): الأزمة تتطلب جهوداً غير عادية، بينما المشكلات روتينية."],
+[1,"الأزمة في اللغة العربية تعني:",["الشدة والقحط","نقطة التحول","الخلل الوظيفي","تعارض المصالح"],0,"«الأزمة: الشدة والقحط، وأزم عن الشيء أي أمسك عنه». أما نقطة التحول فمعناها في اللغات الأجنبية."],
+[1,"تدل الأزمة في اللغات الأجنبية على:",["الشدة والقحط","نقطة التحول ولحظة القرار الحاسمة في حياة المريض","الخسائر الفادحة للمجتمع","تعارض الأهداف بين إرادتين"],1,"أصلها طبي: لحظة القرار الحاسمة في حياة المريض."],
+[1,"«موقف يتسبب في جعل المنظمة محل اهتمام سلبي من وسائل الإعلام» تعريف الأزمة من المنظور:",["الإداري","الاجتماعي","الإعلامي","الاقتصادي"],2,"المنظور الإعلامي (مكاوي، 2005)."],
+[1,"«انقطاع مفاجئ في مسار النمو وخلل مفاجئ بين العرض والطلب» تعريف الأزمة من المنظور:",["الاقتصادي","الطبي","الإداري","الإعلامي"],0,"المنظور الاقتصادي (عياصرة وبني أحمد، 2008)."],
+[1,"وقوع حدث سلبي صغير تم إهماله فيؤدي إلى سلسلة متتابعة من الانهيارات الأكبر يسمى:",["كرة الثلج","تأثير الدومينو","تأثير الفيلكرو","سرقة الرعد"],1,"تأثير الدومينو (Domino Effect)، من الرؤى الفلسفية حول اتصال الأزمات."],
+[1,"أي مما يلي من معايير كومبس لتعريف الأزمة؟",["الالتفات الجماهيري العالي","زيادة عدم اليقين","عدم القدرة على التنبؤ","تطلب أعمال غير روتينية"],2,"معايير كومبس: عدم القدرة على التنبؤ، وتهديد توقعات أصحاب المصلحة، والتأثير في الأداء، واحتمال النتائج السلبية. الخيارات الأخرى من معايير Ulmer وSellnow وSeeger."],
+[1,"التهديدات المدركة والمحسوبة أو المتوقع حدوثها تسمى:",["الكارثة","الخطر","الصراع","الحادث"],1,"الخطر (Risk)."],
+[1,"شيء فجائي غير متوقع يتم بسرعة وينقضي أثره فور إتمامه دون صفة الاستمرارية:",["الحادث","الكارثة","الصراع","المشكلة"],0,"الحادث (شعلان، 2002)، وقد يتحول إلى أزمة كبرى إذا لم يُعالج في حينه."],
+[1,"يُميَّز بين الكارثة والأزمة بتحليل:",["المدى الزمني","مصفوفة سوات (عوامل داخلية مقابل خارجية)","درجة الوضوح المسبق","حجم الخسائر"],1,"الكوارث تهديدات خارجية خارجة عن الإرادة، والأزمات تنبع من نقاط الضعف الداخلية أو سوء إدارة تداعيات الكارثة."],
+[1,"«حالة أو موقف فجائي غير متوقع تتداعى فيه الأحداث بسرعة وتتطلب قرارات ينتج عنها تغيير حاسم» تعريف:",["كومبس","مكاوي","ابن عوف","لونجمان"],2,"تعريف د. ابن عوف حسن ابن عوف."],
+// ===== المحاضرة 2 =====
+[2,"تسارع الأحداث الذي يفرض قرارات مصيرية سريعة تحت ضغط نفسي حاد يمثل سمة:",["المفاجأة","جسامة التهديد","ضيق الوقت وصعوبة الحسم","تعدد الأطراف"],2,"ضيق الوقت وصعوبة الحسم (Horvathova & Mikusova, 2019)."],
+[2,"كم محدداً لتباين اهتمام الجمهور والإعلام بالأزمات حسب إريكسون وويستر (2020)؟",["ثلاثة","أربعة","خمسة","ستة"],2,"خمسة: الندرة، وملامسة الجانب الوطني، وحجم المنظمة، والشعور بالانتصار، وسرعة الاستجابة."],
+[2,"انقطاع الكهرباء 10 دقائق في واشنطن يثير اهتماماً أكبر من انقطاعها 5 ساعات في قرية نائية. هذا مثال على محدد:",["ندرة حدوث الأزمة","حجم المنظمة","الشعور بالانتصار","ملامسة الجانب الوطني"],0,"المثال مذكور تحت محدد ندرة حدوث الأزمة في العرض."],
+[2,"الاستجابة الفورية والشفافة تزيد فضول الإعلام والجمهور بالأزمة.",T,1,"العكس: الاستجابة الفورية الشفافة تخمد الفضول، والبطيئة البيروقراطية تغذي الاهتمام."],
+[2,"يقل الاهتمام الشعبي بالأزمة متى ما استشعرت الجماهير تحقيق انتصار أو رضوخ المنظمة وتراجعها عن الخطأ.",T,0,"محدد الشعور بالانتصار."],
+[2,"أزمة نوكيا وبلاك بيري مثال على مسبب:",["خارجي: انهيار الأسواق","داخلي: الجمود وعدم مواكبة التحول للهواتف الذكية","خارجي: القرارات الحكومية","خارجي: الشائعات"],1,"من شواهد المسببات الداخلية؛ الجمود قاد لانهيار مكانتهما لصالح أبل وسامسونج."],
+[2,"أزمة أرامكو في ملف التعليم (1939-1948) مثال على المسببات الخارجية.",T,1,"مسبب داخلي: الجهل بالثقافة المجتمعية؛ ركزت مدارسها على الإنجليزية وأهملت العربية والعلوم الدينية."],
+[2,"العقوبات الأمريكية على هواوي (2019-2020) مثال على:",["مسبب داخلي","المسببات الخارجية: التشريعات والقرارات المفاجئة","الجمود التنظيمي","سوء صياغة الرسائل"],1,"من شواهد المسببات الخارجية، ومثلها جائحة كورونا وإفلاس شركة flybe."],
+[2,"في نموذج Crisis Risk Score يرمز IS إلى:",["احتمال حدوث الأزمة","تأثيرها على أصحاب المصلحة","تأثيرها على المنظمة","مؤشر السمعة"],1,"L احتمال الحدوث، IS التأثير على أصحاب المصلحة، OI التأثير على المنظمة، وكل عنصر من 1 إلى 10."],
+[2,"مصدر الأزمة داخلي بالضرورة.",T,1,"قد تنشأ من الموظفين والعملاء والمنتجات وعمليات التصنيع والمهاجمين والبيئة والجغرافيا."],
+[2,"الفكرة الأساسية لنظام الإنذار المبكر:",["انتظار وقوع الأزمة ثم الاستجابة","البحث عن إشارات الأزمة المبكرة بدل انتظار وقوعها","معاقبة ناقلي الأخبار السيئة","التركيز على الإعلام فقط"],1,"ويراقب: شكاوى العملاء والموظفين، وتقارير السلامة، والتدقيقات البيئية والتأمينية، وتحركات الناشطين والجهات الرقابية."],
+[2,"التصنيفات التقليدية للأزمات تحل محل التصنيفات المتقدمة.",T,1,"العرض ينص على أن التقليدية تكمل المتقدمة ولا تحل محلها."],
+[2,"الأزمات التي تسبقها إشارات وإنذارات مبكرة تسمى:",["المفاجئة (Sudden)","ذات المقدمات (Emerging)","المزمنة (Chronic)","المتعمدة"],1,"الأزمات ذات المقدمات (Emerging)."],
+[2,"تستمر الأزمات المزمنة لشهور أو سنوات بسبب:",["الكوارث الطبيعية","تشكيك أخلاقي أو فقدان مصداقية","الأعطال الفنية","سرعة الاستجابة"],1,"الأزمات المزمنة (Ongoing/Chronic) تمس المصداقية والأخلاق."],
+// ===== المحاضرة 3 =====
+[3,"تهديدات تتراكم ببطء رغم إدراكها وتُعالج جزئياً حتى تتفجر:",["الأزمات الكامنة","الأزمات الزاحفة (Creeping)","أزمات الكوبرا","الأزمات الاستثنائية"],1,"الزاحفة: فترة حضانة طويلة، واستمرارية في الغليان، وغموض زمني، ومثالها التغير المناخي."],
+[3,"تسمى ذروة الأزمة الزاحفة:",["الانفجار","المرحلة الساخنة (Hot Phase)","نقطة التحول","مرحلة النضج"],1,"تُسمى ذروتها «المرحلة الساخنة» بدلاً من الانفجار."],
+[3,"حسب تقارير ICM، شكلت الأزمات الكامنة 61% من أزمات 2013، وارتفعت عام 2024 إلى:",["50%","65%","75%","90%"],2,"ارتفعت إلى 75% عام 2024."],
+[3,"أزمة مفتاح التشغيل في جنرال موتورز وفضائح المحاسبة في إنرون مثال على:",["الأزمات الكامنة (Smoldering)","الأزمات الزاحفة","أزمات الكوبرا","أزمات الضحية"],0,"أحداث تبدأ كمشكلات داخلية صغيرة يعلم بها المسؤولون وتتفاقم بالإهمال."],
+[3,"التراجع البطيء لمعايير الجودة وتراكم الديون مثال على أزمة:",["الكوبرا","الثعبان العاصر (Python)","الزاحفة","الاستثنائية"],1,"تهديد بطيء يتسلل تدريجياً ويضيق الخناق على المنظمة."],
+[3,"هجمات 11 سبتمبر مثال على أزمة:",["الثعبان العاصر","الكامنة","الكوبرا (Cobra)","الزاحفة"],2,"صدمة مفاجئة وكارثية سريعة تتطلب استجابة دفاعية بإجراءات صارمة فورية."],
+[3,"مستوى مسؤولية المنظمة في عنقود الضحية (كالكوارث والشائعات):",["منعدمة","منخفضة","متوسطة","قصوى"],0,"عنقود الضحية مسؤولية منعدمة، والحوادث منخفضة، والقابلة للمنع قصوى."],
+[3,"تعطل المعدات غير المقصود (الأعطال الفنية) ينتمي إلى عنقود:",["الضحية","الحوادث (Accident)","القابلة للمنع","الاستثنائية"],1,"عنقود الحوادث: مسؤولية منخفضة."],
+[3,"الأزمات التي تفجر غضباً أخلاقياً عميقاً تسمى:",["الاستثنائية (Exceptional)","اللزجة (Sticky)","الخبيثة (Wicked)","الكامنة"],0,"الاستثنائية: تفجر غضباً أخلاقياً عميقاً."],
+[3,"أزمات ذات كثافة عاطفية قصوى وديمومة طويلة وتغليب مشاعر الانتقام الجماهيري:",["الخبيثة المستعصية","اللزجة / العنيدة (Sticky)","الزاحفة","الكامنة"],1,"اللزجة أو العنيدة."],
+[3,"المشكلات بلا حلول حاسمة وأي خيار فيها يمثل شكلاً من الفشل ويغضب طرفاً:",["الأزمات الخبيثة المستعصية (Wicked)","الأزمات الاستثنائية","أزمات الكوبرا","الأزمات المزمنة"],0,"Rittel & Webber (1973)، ومن أمثلتها النزاعات العرقية وسياسات العدالة الاجتماعية والضرائب البيئية."],
+[3,"Scansis تعني:",["حادث ناتج عن خطأ بشري","تداخل الأزمة مع الفضيحة الأخلاقية مما يرفع مستوى الغضب","تحد علني لسلوك المنظمة","معلومات مضللة"],1,"من الأنواع الإضافية ضمن SCCT."],
+[3,"الأزمة الموازية (Paracrisis) تهدد العمليات أو الأداء أو الموارد المالية للمنظمة مباشرة.",T,1,"هذا تعريف الأزمة التشغيلية. الموازية موقف يحمل ملامح أزمة لكن القضية أصبحت علنية ويرى أصحاب المصلحة استجابة المنظمة لها."],
+[3,"«خطأ أو تصرف يُنظر إليه على أنه غير ملائم أو مسيء» من أنواع الأزمات الموازية، ويسمى:",["Challenge","Misinformation","Faux Pas","Scansis"],2,"الزلة (Faux Pas). أما Challenge فتحد علني لسلوك المنظمة، وMisinformation معلومات مضللة."],
+[3,"النهج غير الخطي لـ Jaques يرى أن إدارة الأزمات عملية مستمرة لا تنتهي بانحسار الحدث المباشر.",T,0,"ومحاوره: الاستعداد، ومنع الأزمات، وإدارة أحداث الأزمة، وإدارة ما بعد الأزمة."],
+// ===== المحاضرة 4 =====
+[4,"نمط تضليلي مفتعل يهدف لإيقاف نشاط أو زعزعة استقرار الكيان الإداري لتحقيق أهداف مشبوهة:",["إدارة الأزمة","الإدارة بالأزمات","الإدارة بالاستثناء","إدارة المعنى"],1,"الإدارة بالأزمات (شعبان، 2005)."],
+[4,"خروج الأوامر عن الهيكل الروتيني ومنح الصلاحيات لفريق يتجاوز سلطات الهياكل القائمة للسيطرة الفورية:",["الإدارة بالأزمات","الإدارة بالاستثناء","الإدارة بالتجول","المشاركة الديمقراطية"],1,"الإدارة بالاستثناء."],
+[4,"«فن تجنب المشكلات والأزمات إذا كان ممكناً، والتفاعل المناسب معها إن استحال تجنبها» تعريف:",["كومبس","لتل جون","جوناثان","راسم الجمال وخيرت عياد"],2,"تعريف جوناثان."],
+[4,"«نهج استراتيجي شامل مصمم لمنع أو تقليل الضرر الذي يمكن أن تلحقه الأزمة بأصحاب المصلحة وعمليات المنظمة» تعريف:",["كومبس","جوناثان","لتل جون","عليوة"],0,"تعريف كومبس لإدارة الأزمات."],
+[4,"طوّر دوبروفولسكي (2020) قيم إدارة الأزمات الأربع من نموذج:",["SWOT","بطاقة الأداء المتوازن لكابلان ونورتون","الإسناد لواينر","مصفوفة كومبس"],1,"بطاقة الأداء المتوازن (Kaplan & Norton)."],
+[4,"مرونة وسرعة انتقال المنظمة من تموضع لآخر وفق تطورات الأحداث ونبذ الجمود تمثل قيمة:",["الإبداع","رشاقة الأعمال (Agility)","الأخلاق","الانفتاح"],1,"رشاقة الأعمال."],
+[4,"قيمة الانفتاح تعني التكتم على المعلومات لحماية المنظمة من خصومها.",T,1,"العكس: تدفق شفاف للمعلومات؛ فالتكتم يترك الساحة لخصوم المنظمة لرواية القصة."],
+[4,"كم عدد العناصر الحاكمة لفاعلية إدارة الأزمات عند Iftikhar وآخرون (2023)؟",["ثلاثة","أربعة","خمسة","ستة"],2,"خمسة: فهم الأزمة وصلاحيات الفريق، وسرعة ودقة القرار، وملاءمة الاستجابة، وتقييم النتائج، واستيعاب الدروس."],
+[4,"توفير المعلومات التوجيهية والتكيفية من أهداف:",["إدارة الأزمات الشاملة","اتصال الأزمة الموجه للسمعة (Coombs, 2007)","وظيفة التنظيم","الإدارة بالاستثناء"],1,"أهداف اتصال الأزمة: المعلومات التوجيهية والتكيفية، والتأثير في التصورات، وإعادة بناء الثقة."],
+[4,"تعزيز المرونة التنظيمية (Resilience) من أهداف إدارة الأزمات الشاملة.",T,0,"مع التخطيط الاستباقي، والاستجابة الفورية، والتعافي وصنع الفرص."],
+[4,"«الساعة الذهبية» تعني:",["التعافي خلال ساعة","سرعة إصدار الموقف الأول في الساعة الأولى لقطع الطريق على الروايات الخارجية","ساعة تدريب يومية لفريق الأزمة","مدة البيان الأولي"],1,"الساعة الذهبية."],
+[4,"صحة وأرواح الجماهير والعاملين تأتي بعد الاعتبارات المالية.",T,1,"أولوية السلامة العامة: الأرواح فوق الاعتبارات المالية."],
+[4,"سؤال «كيف سيفسر الجمهور الأزمة؟» ينتمي إلى:",["إدارة المعلومات (Information Management)","إدارة المعنى (Meaning Management)","الاتصال التكتيكي","وظيفة الرقابة"],1,"إدارة المعنى: ماذا يعني الحدث لأصحاب المصلحة، وكيف سيفسرونه، وكيف سيؤثر في الثقة والسمعة."],
+[4,"الاتصال التكتيكي يركز على:",["مضمون الاستجابة والمسؤولية","سرعة الرسالة ودقتها واتساقها وطريقة إيصالها","التأثيرات طويلة المدى","تفسير أصحاب المصلحة للأزمة"],1,"أما الاستراتيجي فيركز على المضمون والمسؤولية والتأثيرات طويلة المدى وتفسير الجمهور."],
+// ===== المحاضرة 5 =====
+[5,"كم مرحلة في النموذج البيولوجي لدورة حياة الأزمة حسب العرض؟",["ثلاث","أربع","خمس","ست"],2,"خمس: النشوء والولادة، والزيادة والنمو، والقوة والنضج، والضعف والشيخوخة، والاضمحلال والفناء."],
+[5,"المرحلة التي يمكن فيها إجهاض الأزمة في مهدها في النموذج البيولوجي:",["النشوء والولادة","القوة والنضج","الضعف والشيخوخة","الاضمحلال"],0,"مرحلة النشوء والولادة."],
+[5,"النهج الأكثر رصانة في العلاقات العامة لدورة حياة الأزمة:",["البيولوجي","المراحل الثلاث (ما قبل، أثناء، ما بعد)","المراحل الخمس","الشبكي"],1,"نهج المراحل الثلاث المعاصر."],
+[5,"آخر مرحلة في نهج المراحل الخمس الوظيفي:",["احتواء الأضرار","استعادة النشاط","التعلم واستيعاب الدروس","الاستعداد والوقاية"],2,"اكتشاف الإنذار، ثم الاستعداد، ثم الاحتواء، ثم استعادة النشاط، ثم التعلم."],
+[5,"المنهج الشبكي غير الخطي يرى أن المنظمة قد تتعافى من أزمة وتكون في الوقت نفسه منخرطة في أزمة متفرعة عنها.",T,0,"ومحاوره: الاستعداد، والمنع، وإدارة الأحداث، واستمرارية الأعمال."],
+[5,"«مسح وتحليل شامل للأسباب وتحديد القوى الصانعة وتقدير الإمكانات والتنبؤ بمسارات التطور» مقوم:",["تيسير الإجراءات","تقدير الموقف الأزموي","الوجود المكثف في الساحة","نظام المعلومات"],1,"تقدير الموقف (الوهاس، 1422هـ)."],
+[5,"لماذا يجب ضبط تفويض السلطة لفريق الأزمة؟",["لتأخير القرار","منعاً لنشوء أزمة تفويض مطلق","لتقليل عدد الفريق","لإرضاء الإعلام"],1,"منح الصلاحيات مع ضبط التفويض بالدراية والثقة (جاد الله، 2007)."],
+[5,"مكونات نظام معلومات الأزمة:",["التخطيط والتنظيم والتوجيه والرقابة","المدخلات والمعالجة والمخرجات والتغذية المرتدة","الإنذار والاحتواء والتعافي","الهوية والصورة والسمعة"],1,"منظومة تقنية لتجميع البيانات وفرزها وتحليلها وتحديثها لدعم القرارات."],
+[5,"«لا يكفي أن نفعل الخير، بل يجب أن نخبر الناس بما فعلناه من خير» مبدأ:",["كومبس","آيفي لي (Ivy Lee)","فيرن-بانكس","تشونغ"],1,"مبدأ آيفي لي."],
+[5,"اللحظة التي قد يتغير فيها تفسير الأزمة وسلوك المنظمة واتجاه التغطية الإعلامية تسمى:",["الساعة الذهبية","نقطة التحول (Turning Point)","المرحلة الساخنة","الحدث المركز"],1,"نقطة التحول، من النموذج التجديدي للأزمة."],
+[5,"يجب التعامل مع نهاية الأزمة على أنها نهاية نهائية للمشكلة.",T,1,"الأزمة ليست خطية: قد تتراجع ثم تعود، أو يعاد تفسيرها، أو تتحول لأزمة مختلفة."],
+// ===== المحاضرة 6 =====
+[6,"تعلم قطاع الأدوية للعبوات المقاومة للعبث كان بعد أزمة:",["إكسون فالديز 1989","تايلينول 1982","بيبسي 1993","كوكاكولا بلجيكا 1999"],1,"من أمثلة استثمار تجارب المنظمات النظيرة في مرحلة الكشف."],
+[6,"تأهب قطاع النفط لحوادث الانسكاب جاء بعد تسرب:",["إكسون فالديز 1989","أرامكو 2019","بوبال 1984","تايلينول 1982"],0,"إكسون فالديز 1989م."],
+[6,"كم خطوة في نموذج فيرن-بانكس لمنع الأزمات؟",["6","9","11","12"],2,"11 خطوة، منها تحديث السياسات وتدريب السلامة وحرية تدفق المعلومات."],
+[6,"في نموذج Chong، يُستشهد بفشل كوكاكولا بلجيكا (1999) الذي أدى لفصل مديرها التنفيذي في خطوة:",["C - Coping","R - Rethinking","S - Sensing","I - Intervening"],0,"التعامل الفوري واحتواء التهديد وتخفيف الضغط."],
+[6,"الإدارة بالتجول (MBWA) أداة في خطوة:",["Coping","Initiating","Sensing","Sandbagging"],2,"الاستشعار: مراقبة البيئة الداخلية والخارجية وبناء شبكة علاقات واسعة."],
+[6,"خطوة Rethinking في نموذج Chong تهدف إلى البحث عن كبش فداء.",T,1,"تطرح: ماذا حدث؟ وما الذي جعله يحدث؟ ولماذا؟ دون البحث عن كبش فداء، بل لإصلاح الخلل."],
+[6,"«وضع أكياس الرمل» في نموذج Chong يعني:",["التدخل السريع مع الخبراء","تدبير وقائي لحماية الكيان وتقليل الخسائر متى كانت الأزمة وشيكة ولا يمكن منعها","إعادة التفكير في الخطط","المبادرة بتطوير الخطط"],1,"Sandbagging."],
+[6,"عبارة «لا تعليق» تُفهم غالباً على أنها إقرار بالذنب أو تستر.",T,0,"لذلك يحذر العرض من الصمت ومن هذه العبارة."],
+[6,"نجحت شركة بيبسي عام 1993 في:",["احتواء شائعة الإبر وإثبات البراءة","سحب 31 مليون عبوة","إغلاق 8000 فرع","إطلاق منصة Talc About Safety"],0,"من شواهد تكتيكات الاحتواء."],
+[6,"التسليم الرسمي للسلطة من فريق الطوارئ لفريق التعافي يتم في مرحلة:",["ما قبل الأزمة","أثناء الأزمة","الاستعادة والتعافي (ما بعد الأزمة)","الكشف والاستشعار"],2,"Welch (2022)."],
+[6,"أسست أرامكو «قسم الأبحاث العربية» (1953-1963) بهدف:",["التسويق","دراسة المجتمع المحلي ومنع الأزمات الثقافية","التنقيب عن النفط","تدريب الموظفين على السلامة"],1,"من أمثلة التعلم المؤسسي (Degnah & Theofilou, 2025)."],
+[6,"ملحق خطة الأزمة (Crisis Appendix) يتضمن:",["أسماء المتسببين","نماذج رسائل جاهزة وبيانات صحفية وقوالب للمنصات","العقوبات","ميزانية التسويق"],1,"وبيانات السلامة السابقة والمعلومات التشغيلية والمنشورات الرقمية."],
+[6,"قاعدة «الصوت الواحد» تعني أن يتحدث شخص واحد فقط باسم المنظمة.",T,1,"المقصود اتساق المعلومات والرسائل الصادرة عن المنظمة، وليس بالضرورة متحدثاً واحداً."],
+[6,"من وصايا كومبس العشر:",["مرحلة ما بعد الأزمة للاحتفال","التعاطي مع الأزمة كحدث مجتمعي وليس تنظيمياً داخلياً","الصمت أفضل استجابة","الاستجابة الأولية غير مهمة"],1,"ومنها أيضاً: مرحلة ما بعد الأزمة ليست للاحتفال، وحاسمية الاستجابة الأولية."],
+// ===== المحاضرة 7 =====
+[7,"المنهج الذي يرى أن الأزمات نتاج تراكم تاريخي وأن ردها لجذورها يقود للحل:",["التاريخي","الوصفي التحليلي","البيئي","المقارن"],0,"المنهج التاريخي."],
+[7,"المنهج الذي يرى الأزمة نظاماً من مدخلات وعمليات ومخرجات وتغذية مرتدة رقابية:",["دراسة الحالة","منهج النظم","البيئي","المتكامل"],1,"منهج النظم."],
+[7,"المنهج الأرقى الذي يدمج المناهج السابقة بأدوات إحصائية ورياضية ومنطقية:",["المقارن","الوصفي التحليلي","الدراسات المتكاملة","النظم"],2,"لتحقيق الشمولية والتوازن والعمق التحليلي."],
+[7,"منهج دراسة الحالة يدرس الحالة ككيان مستقل يتميز بالموضوع والمكان والزمان والأطراف.",T,0,"صحيح كما في العرض."],
+[7,"المنهج البيئي يصنف القوى الصانعة للأزمة إلى عوامل:",["داخلية وخارجية","مستقلة ومرتبطة ووسيطة","مسبقة وموقفية","متعمدة وغير متعمدة"],1,"مستقلة ومرتبطة ووسيطة."],
+[7,"مبادئ الوهاس (1422هـ) في التخطيط:",["العلمية والتوقيت والمشاركة والاحتمالات","الإبداع والرشاقة والأخلاق والانفتاح","الاحتمالات والإمكانات والاختصاصات","المنع والمواجهة والتعلم"],0,"أما الشعلان (2002) فعناصره: الاحتمالات، والإمكانات، والاختصاصات، وشبكة الاتصال، وتدابير التعبئة والإخلاء."],
+[7,"سيناريو «ماذا لو؟» للأزمات المستبعدة كحريق شامل أو تدمير البيانات:",["أفضل سيناريو (Best-Case)","أسوأ سيناريو (Worst-Case)","السيناريو المتوسط","السيناريو الزاحف"],1,"Worst-Case."],
+[7,"سيناريو يختبر جاهزية مواجهة أزمة واحدة على الأقل والموارد والبدائل اللوجستية:",["Worst-Case","Best-Case","Smoldering","Cobra"],1,"أفضل سيناريو (Best-Case)."],
+[7,"من سلبيات التنظيم الشبكي المصفوفي:",["التكيف السريع","سرعة الاتصال الأفقي والرأسي","صراع السلطة وازدواجية الرؤساء","التوظيف الأمثل للموارد"],2,"الخيارات الأخرى مزاياه (الشعلان، 2002)."],
+[7,"يتم التوجيه عبر وظيفتي:",["الاتصالات والتحفيز","التخطيط والرقابة","التنظيم والتفويض","الرصد والتحليل"],0,"أبو فارة (2009)."],
+[7,"تمتد الرقابة إلى تقييم الوضع بعد زوال الأزمة لضمان عدم تكرارها بأعراض أشد.",T,0,"أبو فارة (2009)."],
+[7,"من الاستراتيجيات التي أصبحت موضوعاً للاختبار التجريبي في البحث العلمي:",["Stealing Thunder وSCCT وContingency Theory","الإدارة بالأزمات","كبت الأزمة","الإدارة بالتجول"],0,"وهذا يعني أن اختيار الاستراتيجية يجب أن يرتبط بالأدلة لا بالحدس."],
+// ===== المحاضرة 8 =====
+[8,"أفضل أساليب معالجة الأزمات لأنه يحد من الخسائر ويعتمد الحلول الوسطية:",["القهري الإكراهي","المساومة التوفيقي","الإقناعي التنازلي","التصعيد"],1,"أسلوب المساومة (التوفيقي)."],
+[8,"الأسلوب التنازلي هو أفضل أساليب معالجة الأزمات.",T,1,"التنازلي أضعف الأساليب ويقلل هيبة المؤسسة، والأفضل التوفيقي."],
+[8,"يُلجأ للأسلوب القهري عند:",["بداية أي أزمة","تهديد أمن الكيان وفشل الطرق الأخرى","الشائعات البسيطة","الأزمات الموازية"],1,"ينهي الموقف سريعاً لكنه يخلف خسائر فادحة."],
+[8,"إنكار الأزمة يفشل حتماً بسبب:",["ارتفاع تكلفته","اختراق الإنترنت والمنصات لأسوار المنظمات ونشر الحقائق فوراً","رفض الموظفين","القوانين"],1,"من الطرق التقليدية."],
+[8,"«تفتيت وتقسيم الأزمة لأزمات فرعية والتفاوض مع كل طرف على حدة» طريقة تقليدية تسمى:",["تنفيس الأزمة (Venting)","تفريغ الأزمة (Depletion)","كبت الأزمة","بخس الأزمة"],1,"تفريغ الأزمة (Depletion)، ونجاحها في امتصاص قوة الأزمة وتفكيك التحالفات."],
+[8,"إيجاد منافذ وقضايا جزئية لإثارتها وشغل القوى الصانعة للأزمة بها:",["تنفيس الأزمة (Venting)","تشكيل لجنة","إخماد الأزمة","بخس الأزمة"],0,"تنجح في امتصاص الاحتقان المتراكم للأزمات المتأخرة الانفجار."],
+[8,"«تعامل تخديري مؤقت يفشل في استئصال الأسباب فتتفاقم الأزمة» تقييم طريقة:",["بخس الأزمة (Trivialization)","تفريغ الأزمة","تشكيل لجنة","إخماد الأزمة"],0,"التقليل من شأن الأزمة ووصفها بحدث عابر."],
+[8,"اللجوء لرفع وتيرة الأزمة عمداً في مرحلة ميلادها لمواجهة تكتل يجمع قوى متعارضة المصالح:",["احتواء الأزمة","تصعيد الأزمة","المشاركة الديمقراطية","فريق العمل"],1,"لتفكيك التكتل وإشعال الصراع البيني بينهم."],
+[8,"التعرف على المضمون الحقيقي للأزمة وتجريدها منه بالاعتراف الجزئي المؤقت أو التحالفات التكتيكية:",["تفريغ الأزمة من مضمونها","تدمير الأزمة ذاتياً","تنفيس الأزمة","كبت الأزمة"],0,"من الطرق الحديثة."],
+[8,"أول اشتراطات طريقة «احتواء الأزمة» الحديثة:",["تشكيل لجنة تفاوض","الاستماع للمطالب","المفاوضة المشتركة","إلزام الخصوم بتوحيد مطالبهم"],1,"ثم إلزام الخصوم بتوحيد المطالب، ثم لجنة التفاوض، ثم المفاوضة المشتركة."],
+[8,"فريق العمل المؤقت يُشكَّل خصيصاً لأزمة ويُحل بانتهائها.",T,0,"أما فريق العمل المستمر فدائم ومؤهل بتدريب عال ومستمر."],
+[8,"من مفاهيم الاقتصاد السلوكي التي تفسر قرارات المديرين في الأزمات:",["Loss Avoidance وProspect Theory","SCCT وIRT","CRISIS وMBWA","SWOT وROI"],0,"ومعها Bounded Rationality وHeuristics؛ فقد يرفض المدير خياراً أفضل لأنه يرى الخسارة الفورية أكبر."],
+// ===== المحاضرة 9 =====
+[9,"أي مما يلي ليس من العناصر الستة المكونة للسمعة حسب العرض؟",["الأداء المالي","الحوكمة والشفافية","عدد الفروع","الابتكار والقيادة"],2,"العناصر: الأداء المالي، وجودة المنتجات، والابتكار والقيادة، وبيئة العمل، والحوكمة والشفافية، والمسؤولية الاجتماعية والبيئية."],
+[9,"المفهوم الذي ينبع من الداخل ويمثل قيم ورؤية وثقافة المنظمة وما تراه عن نفسها:",["الهوية المؤسسية","الصورة الذهنية","السمعة المؤسسية","الشرعية"],0,"الهوية المؤسسية."],
+[9,"الصورة الذهنية تتراكم تاريخياً وتتسم بالثبات النسبي.",T,1,"هذا وصف السمعة. الصورة الذهنية انطباع فوري ولحظي مؤقت."],
+[9,"قدرة الشركة ذات السمعة الجيدة على فرض هوامش ربح أعلى:",["علاوة السمعة (Reputation Premium)","فجوة الشرعية","تأثير الفيلكرو","القيمة الإعلانية المكافئة"],0,"ومن الأثر المالي أيضاً: زيادة الحصة السوقية، وخفض تكاليف التمويل، واستقرار الأسهم."],
+[9,"السمعة السلبية السابقة تضاعف التصاق اللوم والمسؤولية بالمنظمة وقت الأزمات، ويسمى:",["أثر الهالة","تأثير الفيلكرو (Velcro Effect)","تأثير الدومينو","سرقة الرعد"],1,"بينما تعمل السمعة الإيجابية السابقة كدرع واق."],
+[9,"المسؤولية الاجتماعية وسيلة استباقية لإدارة الانطباع وردم:",["فجوة الشرعية (Legitimacy Gap)","الحصة السوقية","علاوة السمعة","الهوية"],0,"وتأكيد العقد الاجتماعي مع المجتمع لامتصاص الصدمات."],
+[9,"معادلة العائد على الاستثمار في استعادة السمعة:",["(التكلفة − القيمة المكتسبة) ÷ القيمة × 100","(القيمة المكتسبة − التكلفة) ÷ التكلفة × 100","القيمة × التكلفة","التكلفة ÷ القيمة"],1,"مع تطبيق مبادئ برشلونة الدولية."],
+[9,"استراتيجية «التفكير عالمياً والتصرف محلياً» ترتبط بـ:",["إدارة السمعة في السياق الدولي والعولمة","الرعايات","السمعة الشخصية للمدراء","تأثير الفيلكرو"],0,"بمراعاة أبعاد هوفستيد الثقافية والترجمة الدقيقة والأنظمة القانونية المحلية."],
+[9,"ترتبط سمعة القائد بالقيمة السوقية وجذب المواهب، وتتطلب بناء منصة فكرية واستراتيجية رقمية عبر شبكات مثل LinkedIn.",T,0,"السمعة الشخصية للمدراء التنفيذيين."],
+// ===== المحاضرة 10 =====
+[10,"العنصر الذي يمثل البيانات والمعلومات والخبرات العقلانية عن المنظمة في الصورة الذهنية:",["المعرفي (Cognitive)","العاطفي (Affective)","السلوكي (Behavioral)","الرمزي"],0,"العنصر المعرفي."],
+[10,"الشراء والمقاطعة والدفاع والترويج أمثلة على العنصر:",["المعرفي","العاطفي","السلوكي","الإدراكي"],2,"العنصر السلوكي: التصرف الفعلي المترتب على الإدراك المعرفي والعاطفي."],
+[10,"الإعجاب والنفور والثقة والريبة تمثل العنصر العاطفي في الصورة الذهنية.",T,0,"المشاعر والانفعالات الوجدانية المرتبطة باسم المنظمة."],
+[10,"من الآثار طويلة المدى للأزمة على الأداء المالي والسوقي:",["انخفاض فوري في المبيعات","فقدان دائم للحصة السوقية وهجرة العملاء للمنافسين","تدفق إخباري سلبي","ارتباك لدى الكوادر"],1,"الخيارات الأخرى آثار قصيرة المدى."],
+[10,"تسرب الكفاءات وتغييرات قسرية في القيادة العليا من الآثار قصيرة المدى للأزمة.",T,1,"من الآثار طويلة المدى على المناخ الداخلي. القصيرة: ارتباك وتصاعد الشكاوى."],
+[10,"كم استراتيجية رئيسية في نظرية استعادة الصورة لبينويت؟",["ثلاث","أربع","خمس","سبع"],2,"الإنكار، والتنصل من المسؤولية، والتقليل من عدائية الموقف، والإجراء التصحيحي، والإحساس بالعار ولوم الذات."],
+[10,"«لوم طرف آخر ونقل الذنب» (Shift the Blame) استراتيجية فرعية تحت:",["الإنكار (Denial)","التنصل من المسؤولية","التقليل من عدائية الموقف","الإجراء التصحيحي"],0,"مع الإنكار البسيط."],
+[10,"«الاستفزاز والرد على فعل سابق» (Provocation) تحت استراتيجية:",["الإنكار","التنصل من المسؤولية (Evading)","التقليل من عدائية الموقف","الإحساس بالعار"],1,"ومعها استحالة السيطرة، والحادث العرضي، والنوايا الحسنة."],
+[10,"في جدول بينويت بالعرض، التعويض العادل (Compensation) يندرج تحت:",["الإجراء التصحيحي","التقليل من عدائية الموقف (Reducing Offensiveness)","الإحساس بالعار","التنصل من المسؤولية"],1,"مع الدعم والتعزيز، والتقليل من حجم الضرر، والتمايز، والتأطير التجاوزي، ومهاجمة المتهمين."],
+[10,"«الاعتراف الصريح والاعتذار وطلب الصفح» يمثل استراتيجية:",["الإجراء التصحيحي","الإحساس بالعار ولوم الذات (Mortification)","التمايز","الإنكار"],1,"الإحساس بالعار ولوم الذات."],
+[10,"الإجراء التصحيحي يعني الالتزام الفعلي والمادي بتصحيح الأوضاع وضمان عدم حدوثها مجدداً.",T,0,"خطة إصلاح الخلل القائم ووضع تدابير تمنع التكرار."],
+// ===== المحاضرة 11 =====
+[11,"القاعدة في محكمة الرأي العام:",["المتهم بريء حتى تثبت إدانته","المتهم مدان حتى تثبت براءته","لا تعليق","الصمت حكمة"],1,"ويتطلب ذلك توفير الحقائق والأدلة للجمهور النشط المعارض والمحايد."],
+[11,"أزمات المشاهير والقيادات تنسحب على الكيانات الراعية لهم.",T,0,"أزمات الشخصيات العامة."],
+[11,"الخطأ القاتل مع الموظفين المتمثل في «معاقبة الجيد» يعني:",["فصل المتميزين","تحميل المجتهد أعباء المقصرين","تأخير الرواتب","ترقية المقصرين"],1,"ويجب أيضاً تجنب أسلوب «القرد يرى، القرد يفعل» وتوحيد الأولويات بلغة «نحن»."],
+[11,"وصول 4 شكاوى رسمية يعني وجود ما لا يقل عن كم عميلاً آخر غير راض بصمت؟",["8","12","24","40"],2,"24 عميلاً يوشكون على الانتقال للمنافسين: نزيف العملاء الصامتين."],
+[11,"مفهوم في حوكمة الشركات يمثل شكلاً متطوراً من إدارة المخاطر ويتضمن تدابير لتجنب التعثر وإعادة الهيكلة ومنع الإفلاس:",["إدارة مكافحة الأزمات (Anti-Crisis)","الاستماع الاجتماعي","الإدارة بالأزمات","سرقة الرعد"],0,"ويرتكز على الاستعداد المستمر والتشخيص المبكر للإفلاس."],
+[11,"من المنصات المتقدمة للاستماع الاجتماعي وتحليل المشاعر:",["Meltwater وBrandwatch","LinkedIn وTwitter","SWOT وROI","Excel وWord"],0,"تمسح ملايين التعليقات وتصنف التوجهات العاطفية آلياً."],
+[11,"«أنسنة الذكاء الاصطناعي» تعني تمكينه من استيعاب المشاعر الإنسانية للعملاء الغاضبين وتجنب الردود الآلية الجافة.",T,0,"Ristic (2018)."],
+[11,"أثبتت دراسة د. ابن عوف (2018) أن نجاح العلاقات العامة في أرامكو يعود إلى:",["التوظيف الباكر للتقنيات الحديثة في استطلاعات الرأي والتواصل الدولي","الصمت الإعلامي","الأسلوب القهري","تقليل الميزانية"],0,"وأكدت دراسة الشيخ والغامدي (2022) دور العلاقات العامة في نجاح الاكتتاب الأولي لأرامكو 2019."],
+// ===== المحاضرة 12 =====
+[12,"أزمة تايلينول 1982 صُنفت ضمن عنقود:",["الضحية","الحوادث","القابلة للمنع","الاستثنائية"],0,"تخريب خارجي وإرهاب كيدي؛ واستُخدمت الشفافية المطلقة وطريقة فريق العمل."],
+[12,"سحبت جونسون آند جونسون في أزمة تايلينول:",["4600 صندوق","31 مليون عبوة","8000 فرع","175 ألف موظف"],1,"ودشنت العبوات ثلاثية الغلق المقاومة للعبث."],
+[12,"ستاربكس (2016/2018) أغلقت 8000 فرع لتدريب 175 ألف موظف، واستخدمت أسلوب:",["القهري","المشاركة الديمقراطية والمسؤولية المجتمعية","تدمير الأزمة ذاتياً","الإنكار العلمي"],1,"والاستراتيجية الاتصالية: الاعتذار الصريح والتواصل المباشر مع الخصوم."],
+[12,"أزمة أودوالا (1996) كانت بسبب:",["تلوث بيولوجي بكتيري وإهمال معايير فنية","تصرف تمييزي","صراع جيوسياسي","دعاوى سرطان"],0,"استدعاء شامل لـ 4600 صندوق والتحول للبسترة الخاطفة، وطريقة احتواء الأضرار."],
+[12,"استخدمت جونسون آند جونسون في أزمة بودرة التلك (2016) الإنكار العلمي والدفاع القانوني والتمسك بسلامة المنتج.",T,0,"وأطلقت منصة Talc About Safety واستعادت 80% من المبيعات."],
+[12,"صنف العرض استجابة هواوي (2018) ضمن طريقة:",["احتواء الأضرار","تدمير الأزمة ذاتياً وتفجيرها من الداخل","فريق العمل","المشاركة الديمقراطية"],1,"مع الدبلوماسية الناعمة وإبراز مكامن القوة، وتدشين نظام تشغيل مستقل."]
+];
+// خلط ترتيب خيارات الاختياري بشكل ثابت حتى لا تتكرر الإجابة في نفس الموضع
+(function(){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+Q.forEach(q=>{if(q[2]===T)return;const idx=q[2].map((_,k)=>k);for(let k=idx.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]];}
+const o=idx.map(k=>q[2][k]);q[3]=idx.indexOf(q[3]);q[2]=o;});})();
+
+const COURSE="إدارة الأزمات";
+const UNITS=["مفهوم الأزمة والمفاهيم المرتبطة","سمات الأزمة ومسبباتها ومصادرها","تصنيفات الأزمات","إدارة الأزمات: المفهوم والأهداف والقيم","دورة حياة الأزمة ومقومات إدارتها","مراحل إدارة الأزمة","مناهج التشخيص والوظائف الإدارية","أساليب وطرق المعالجة","السمعة المؤسسية وحمايتها","الصورة الذهنية واستعادتها","الجماهير والتقنية في اتصال الأزمات","دراسات حالة تطبيقية"];
+const KEY='azmati-v2';
+let P={ans:{},xp:0,days:{},best:{},name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')P=Object.assign(P,s)}catch(e){}
+try{if(!Object.keys(P.ans).length){const o=JSON.parse(localStorage.getItem('crisis-review-v1')||'null');if(o&&typeof o==='object')P.ans=o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const isTF=q=>q[2]===T,LET=['أ','ب','ج','د'],ALL=Q.map((_,i)=>i);
+const main=document.getElementById('main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unitIdx=u=>Q.map((q,i)=>q[0]===u?i:-1).filter(i=>i>=0);
+const mastered=ids=>ids.filter(i=>P.ans[i]===Q[i][3]).length;
+const wrongIds=()=>ALL.filter(i=>i in P.ans&&P.ans[i]!==Q[i][3]);
+function dkey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function streak(){const d=new Date();if(!P.days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(P.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const pct=ids=>ids.length?Math.round(mastered(ids)/ids.length*100):0;
+const S=(p,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${p}</svg>`;
+const I={
+ home:S('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/>'),
+ book:S('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>'),
+ check:S('<rect x="4" y="4" width="16" height="17" rx="3" fill="currentColor" stroke="none"/><path d="M8.5 12.5l2.5 2.5 4.5-5" stroke="#221d52"/>'),
+ chart:S('<path d="M5 20V11M10 20V6M15 20v-7M20 20V4"/>'),
+ star:S('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor" stroke="none"/>'),
+ help:S('<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7" stroke="#221d52"/><circle cx="12" cy="17.2" r=".6" fill="#221d52" stroke="#221d52"/>'),
+ gear:S('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+ grid:S('<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'),
+ search:S('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+ target:S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M16 4h3v3"/>'),
+ bolt:S('<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor" stroke="none"/>'),
+ fire:S('<path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3 .5-5.5 1-8.5z" fill="currentColor" stroke="none"/>'),
+ arrowL:S('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+ q:S('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17.2v.01"/>'),
+ db:S('<ellipse cx="12" cy="5.5" rx="8" ry="3" fill="currentColor" stroke="none"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
+ ok:S('<path d="M5 12.5l4.5 4.5L19 7.5"/>','stroke-width="3"'),
+ no:S('<path d="M7 7l10 10M17 7L7 17"/>','stroke-width="3"'),
+ x:S('<path d="M6 6l12 12M18 6L6 18"/>','stroke-width="2.4"'),
+ doc:S('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
+ redo:S('<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>','stroke-width="2.6"')
+};
+const UIC=[
+ S('<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>'),
+ S('<path d="M12 9v4M12 17v.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'),
+ S('<path d="M12 2l10 6-10 6L2 8z"/><path d="M2 14l10 6 10-6"/>'),
+ S('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+ S('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
+ S('<path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/>'),
+ S('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/>'),
+ S('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+ S('<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'),
+ S('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+ S('<path d="M17 20v-2a4 4 0 0 0-3-3.9M7 20v-2a4 4 0 0 1 4-4h0M9.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 4.1a3 3 0 0 1 0 5.8"/>'),
+ S('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')
+];
+const COLS=[['var(--p)','var(--pll)'],['var(--b)','var(--bl)'],['var(--g)','var(--gl)'],['#d46bd8','#f8e6f9']];
+let AC=null;function tone(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[[587,0],[880,.08]]:[[196,0]]).forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.14,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.3)})}catch(e){}}
+function ring(p,col,w=8){const r=50-w/2-1,c=2*Math.PI*r;return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--soft)" stroke-width="${w}"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" style="transition:stroke-dashoffset .7s"/></svg>`}
+
+/* nav */
+const PAGES=[['home','الرئيسية',I.home],['units','الوحدات',I.book],['exam','الاختبارات التفاعلية',I.check],['progress','لوحة التقدم',I.chart],['quick','المراجعة السريعة',I.star],['bank','بنك الأسئلة',I.help],['settings','الإعدادات',I.gear]];
+let page='home';
+function nav(){document.getElementById('nav').innerHTML=PAGES.map(([k,t,ic])=>`<button class="${page===k?'on':''} ${k==='settings'||k==='progress'?'hide-m':''}" onclick="go('${k}')">${ic}<span>${t}</span></button>`).join('')}
+function go(k){page=k;L=null;location.hash=k==='home'?'':k;render()}
+function topbar(){const nm=P.name||'زائر';return `<div class="topbar"><span class="streak xp" title="النقاط">${I.bolt}${P.xp}</span><span class="streak" title="أيام متتالية">${I.fire}${streak()}</span><span class="sep"></span>
+ <div class="user" onclick="go('settings')"><span class="av">${esc(nm.trim()[0]||'؟')}</span>${esc(nm)}</div></div>`}
+
+/* home */
+const ART=`<svg class="art" viewBox="0 0 340 230" fill="none">
+ <ellipse cx="170" cy="214" rx="150" ry="12" fill="rgba(0,0,0,.18)"/>
+ <rect x="40" y="168" width="200" height="40" rx="8" fill="#3d3a8a"/><rect x="40" y="168" width="200" height="10" rx="5" fill="#5a56b8"/><rect x="226" y="172" width="10" height="32" rx="3" fill="#e8e6ff"/>
+ <rect x="55" y="128" width="185" height="40" rx="8" fill="#6a63d6"/><rect x="55" y="128" width="185" height="10" rx="5" fill="#8b84ee"/><rect x="226" y="132" width="10" height="32" rx="3" fill="#fff"/>
+ <rect x="70" y="92" width="160" height="36" rx="8" fill="#2f2b72"/><rect x="216" y="96" width="10" height="28" rx="3" fill="#dcd8ff"/>
+ <path d="M150 40l80 30-80 30-80-30z" fill="#1c1947"/><path d="M110 76v18c0 8 18 14 40 14s40-6 40-14V76l-40 15z" fill="#262262"/>
+ <path d="M150 70l48 0v34" stroke="#f2b84b" stroke-width="3"/><path d="M193 104l5 22 5-22z" fill="#f2b84b"/>
+ <rect x="262" y="120" width="52" height="88" rx="10" fill="#e9e6ff"/><rect x="256" y="110" width="64" height="16" rx="6" fill="#cfc9ff"/><path d="M276 160l12-7 12 7-12 7z" fill="#2f2b72"/>
+ <path d="M300 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff" opacity=".85"/><path d="M40 50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" opacity=".6"/>
+</svg>`;
+function home(){
+ const all=ALL,tried=all.filter(i=>i in P.ans).length,cor=mastered(all),wr=tried-cor,tf=Q.filter(isTF).length;
+ let cards='';const order=[];for(let u=1;u<=UNITS.length;u++)order.push(u);
+ const firstOpen=order.find(u=>pct(unitIdx(u))<100)||1;
+ const show=[firstOpen,...order.filter(u=>u!==firstOpen)].slice(0,4);
+ show.forEach((u,k)=>{const ids=unitIdx(u),p=pct(ids),[c,cl]=COLS[k%4];
+  cards+=`<div class="ucard"><div class="uc-top"><div class="ring">${ring(p,c)}<b>${p}%</b></div>
+   <div class="uc-txt"><div class="uc-code">الوحدة ${u}</div><div class="uc-name">${UNITS[u-1]}</div></div>
+   <span class="uc-ic" style="background:${cl};color:${c}">${UIC[u-1]}</span></div>
+   <div class="uc-meta">${I.q}${ids.length} سؤال</div>
+   <button class="go" onclick="startUnit(${u})">${p?'كمّل المراجعة':'بدء المراجعة'} ${I.arrowL.replace('<svg','<svg width="18" height="18"')}</button></div>`});
+ const p=tried?Math.round(cor/tried*100):0;
+ main.innerHTML=topbar()+`
+ <section class="hero"><div>
+   <h1>FINAL <span>HUB</span></h1>
+   <div class="sub">${I.target}استعد لاختبار ${COURSE} النهائي بذكاء</div>
+   <div class="search">${I.search}<input id="sq" placeholder="ابحث في بنك الأسئلة… مثل: الكوبرا، بينويت، الشائعات" onkeydown="if(event.key==='Enter'){bankQ=this.value;go('bank')}"></div>
+  </div>${ART}</section>
+ <div class="shead"><h2>${I.grid}وحدات مقرر ${COURSE}</h2><button class="pillbtn" onclick="go('units')">عرض الكل ${I.arrowL.replace('<svg','<svg width="16" height="16"')}</button></div>
+ <div class="cards">${cards}</div>
+ <div class="row3">
+  <div class="panel quick"><h3>${I.bolt.replace('<svg','<svg style="color:var(--y)"')}المراجعة السريعة</h3><p>10 أسئلة مركزة: أخطاؤك السابقة أولاً، ثم أسئلة ما جاوبتها.</p>
+   <button class="dark" onclick="startQuick()">ابدأ الآن ${I.arrowL.replace('<svg','<svg width="18" height="18"')}</button>
+   <svg class="timer" viewBox="0 0 120 120"><circle cx="64" cy="66" r="40" fill="#fff" stroke="var(--side)" stroke-width="8"/><rect x="56" y="14" width="16" height="10" rx="3" fill="var(--side)"/><path d="M64 66l12-14" stroke="var(--side)" stroke-width="6" stroke-linecap="round"/><circle cx="64" cy="66" r="5" fill="var(--side)"/><path d="M8 52h14M4 66h16M10 80h12" stroke="var(--p2)" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="panel"><h3>${I.chart}لوحة تقدمك</h3>
+   <div class="prog"><div class="legend">
+     <div><i style="background:var(--gl);color:var(--g)">${I.ok}</i>الإجابات الصحيحة<b>${cor}</b></div>
+     <div><i style="background:var(--rl);color:var(--r)">${I.no}</i>الإجابات الخاطئة<b>${wr}</b></div>
+     <div><i style="background:var(--soft);color:var(--mute)">${I.doc}</i>إجمالي الأسئلة<b>${Q.length}</b></div></div>
+    <div class="bigring">${ring(p,'var(--g)',11)}<b>${p}%</b></div></div></div>
+  <div class="panel"><h3>${I.db}بنك الأسئلة</h3><p>تصفح كل الأسئلة مع إجاباتها حسب النوع.</p>
+   <div class="bank-row">
+    <button class="tile" style="background:var(--bl);color:var(--b)" onclick="bankT='mc';go('bank')">${I.check.replace('#221d52','#fff')}اختيار من متعدد<small>${Q.length-tf} سؤال</small></button>
+    <button class="tile" style="background:var(--gl);color:var(--g)" onclick="bankT='tf';go('bank')">${I.ok}صح وخطأ<small>${tf} سؤال</small></button>
+    <button class="arrow" onclick="go('bank')" aria-label="بنك الأسئلة">${I.arrowL.replace('<svg','<svg width="20" height="20"')}</button></div></div>
+ </div><div class="foot">أسئلة مراجعة مبنية على العرض المحدث لمقرر ${COURSE}، للتدريب فقط وليست أسئلة الاختبار الفعلية.</div>`;
+}
+/* units */
+function units(){main.innerHTML=topbar()+`<div class="page-h"><h1>وحدات ${COURSE}</h1><p>${UNITS.length} وحدة حسب المحاضرات. كل سؤال تجاوبه صح يرفع نسبة الوحدة.</p></div>
+ <div class="cards">${UNITS.map((t,k)=>{const u=k+1,ids=unitIdx(u),p=pct(ids),[c,cl]=COLS[k%4];return `<div class="ucard"><div class="uc-top"><div class="ring">${ring(p,c)}<b>${p}%</b></div>
+  <div class="uc-txt"><div class="uc-code">الوحدة ${u}</div><div class="uc-name">${t}</div></div><span class="uc-ic" style="background:${cl};color:${c}">${UIC[k]}</span></div>
+  <div class="uc-meta">${I.q}${ids.length} سؤال${P.best[u]!=null?' · أفضل محاولة '+P.best[u]+'%':''}</div>
+  <button class="go" onclick="startUnit(${u})">${p===100?'أعد المراجعة':p?'كمّل المراجعة':'بدء المراجعة'} ${I.arrowL.replace('<svg','<svg width="18" height="18"')}</button></div>`}).join('')}</div>`}
+/* exam page */
+function examPage(){main.innerHTML=topbar()+`<div class="page-h"><h1>الاختبارات التفاعلية</h1><p>اختبر نفسك مثل يوم الاختبار.</p></div>
+ <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+  ${[['اختبار شامل','30 سؤالاً عشوائياً من كل الوحدات','startExam(30)',0],['اختبار قصير','15 سؤالاً عشوائياً','startExam(15)',1],['صح وخطأ فقط','20 سؤالاً من نوع صح وخطأ','startExam(20,\'tf\')',2],['اختيار من متعدد فقط','20 سؤالاً اختيارياً','startExam(20,\'mc\')',3]].map(([t,d,f,k])=>{const [c,cl]=COLS[k];
+   return `<div class="ucard"><div class="uc-top"><span class="uc-ic" style="background:${cl};color:${c}">${[I.check,I.bolt,I.ok,I.grid][k].replace('#221d52','#fff')}</span><div class="uc-txt"><div class="uc-code" style="direction:rtl">${t}</div><div class="uc-name">${d}</div></div></div><button class="go" onclick="${f}">ابدأ ${I.arrowL.replace('<svg','<svg width="18" height="18"')}</button></div>`}).join('')}</div>`}
+/* progress */
+function progress(){const tried=ALL.filter(i=>i in P.ans).length,cor=mastered(ALL);
+ main.innerHTML=topbar()+`<div class="page-h"><h1>لوحة التقدم</h1><p>تقدمك محفوظ على هذا الجهاز.</p></div>
+ <div class="statgrid"><div class="st"><b>${pct(ALL)}%</b><span>نسبة الإتقان</span></div><div class="st"><b>${cor}/${Q.length}</b><span>أسئلة متقنة</span></div><div class="st"><b>${tried-cor}</b><span>تحتاج مراجعة</span></div><div class="st"><b>${P.xp}</b><span>نقطة · ${streak()} يوم متتالي</span></div></div>
+ <div class="ulist">${UNITS.map((t,k)=>{const u=k+1,p=pct(unitIdx(u));return `<div class="ur"><span class="n">${u}</span><span class="nm">${t}</span><span class="bar"><i style="width:${p}%"></i></span><span class="v">${p}%</span></div>`}).join('')}</div>`}
+/* bank */
+let bankT='all',bankU=0,bankQ='';
+function bank(){const ql=bankQ.trim();
+ const ids=ALL.filter(i=>{const q=Q[i];if(bankT==='tf'&&!isTF(q))return false;if(bankT==='mc'&&isTF(q))return false;if(bankU&&q[0]!==bankU)return false;if(ql&&!(q[1]+' '+q[2].join(' ')+' '+q[4]).includes(ql))return false;return true});
+ main.innerHTML=topbar()+`<div class="page-h"><h1>بنك الأسئلة</h1><p>${ids.length} سؤال. اضغط على أي سؤال لعرض إجابته وشرحه.</p></div>
+ <div class="search" style="max-width:none;margin-bottom:12px">${I.search}<input id="bs" value="${esc(bankQ)}" placeholder="ابحث بكلمة…" oninput="bankQ=this.value;clearTimeout(window._bt);window._bt=setTimeout(()=>{bank();const e=document.getElementById('bs');e.focus();e.setSelectionRange(e.value.length,e.value.length)},250)" style="border:1px solid var(--line);box-shadow:none"></div>
+ <div class="chips">${[['all','الكل'],['mc','اختيار من متعدد'],['tf','صح وخطأ']].map(([k,v])=>`<button class="chip ${bankT===k?'on':''}" onclick="bankT='${k}';bank()">${v}</button>`).join('')}</div>
+ <div class="chips"><button class="chip ${!bankU?'on':''}" onclick="bankU=0;bank()">كل الوحدات</button>${UNITS.map((_,k)=>`<button class="chip ${bankU===k+1?'on':''}" onclick="bankU=${k+1};bank()">الوحدة ${k+1}</button>`).join('')}</div>
+ ${ids.length?ids.map(i=>{const [u,q,o,a,e]=Q[i];return `<div class="bq" onclick="this.classList.toggle('open')"><div class="m"><span class="tag p">الوحدة ${u}</span><span class="tag">${isTF(Q[i])?'صح وخطأ':'اختيار من متعدد'}</span>${i in P.ans?`<span class="tag" style="background:${P.ans[i]===a?'var(--gl)':'var(--rl)'};color:${P.ans[i]===a?'var(--g)':'var(--r)'}">${P.ans[i]===a?'متقن':'أخطأت فيه'}</span>`:''}</div>
+  <div class="t">${esc(q)}</div>${isTF(Q[i])?'':`<div style="color:var(--mute);font-size:.88rem;margin-top:4px">${o.map((t,k)=>LET[k]+'. '+esc(t)).join(' · ')}</div>`}
+  <div class="ansline"><b>${esc(o[a])}</b>${esc(e)}</div><div class="show">عرض الإجابة</div></div>`}).join(''):'<div class="empty">ما فيه نتائج.</div>'}`}
+/* settings */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+function settings(){main.innerHTML=topbar()+`<div class="page-h"><h1>الإعدادات</h1></div>
+ <div class="setbox"><h3>اسمك</h3><p>يظهر أعلى الصفحة على جهازك فقط.</p><input id="nm" maxlength="30" value="${esc(P.name)}" placeholder="اكتب اسمك"><div class="brow"><button class="btn p" onclick="P.name=document.getElementById('nm').value.trim();save();settings()">حفظ</button></div></div>
+ <div class="setbox"><h3>نقل تقدمك لجهاز ثاني</h3><p>انسخ الرمز، وافتح الموقع على الجهاز الثاني والصقه في الخانة اللي تحت.</p><textarea readonly id="code">${enc(P)}</textarea><div class="brow"><button class="btn p" onclick="copyCode()">نسخ الرمز</button></div>
+  <p style="margin-top:14px">عندك رمز؟</p><textarea id="paste" placeholder="الصق الرمز هنا"></textarea><div class="brow"><button class="btn l" onclick="restore()">استرجاع</button></div><div class="msg" id="msg"></div></div>
+ <div class="setbox"><h3>مسح التقدم</h3><p>يحذف كل إجاباتك ونقاطك من هذا الجهاز.</p><button class="btn l" onclick="wipe(this)">مسح كل التقدم</button></div>`}
+async function copyCode(){const c=document.getElementById('code'),m=document.getElementById('msg');try{await navigator.clipboard.writeText(c.value);m.style.color='var(--g)';m.textContent='تم نسخ الرمز.'}catch(e){c.select();m.textContent='حدد الرمز وانسخه يدوياً.'}}
+function restore(){const m=document.getElementById('msg');try{const o=dec(document.getElementById('paste').value);if(!o||typeof o!=='object'||!o.ans)throw 0;
+ const cl={};Object.keys(o.ans).forEach(k=>{const i=+k,v=+o.ans[k];if(Q[i]&&Number.isInteger(v)&&v>=0&&v<Q[i][2].length)cl[i]=v});
+ const days={};Object.keys(o.days||{}).forEach(k=>{if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k))days[k]=Math.max(0,+o.days[k]||0)});
+ const best={};Object.keys(o.best||{}).forEach(k=>{const u=+k;if(u>=1&&u<=UNITS.length)best[u]=Math.min(100,Math.max(0,+o.best[k]||0))});
+ P={ans:cl,xp:Math.max(0,+o.xp||0),days,best,name:String(o.name||'').slice(0,30)};save();m.style.color='var(--g)';m.textContent='تم استرجاع تقدمك.'}catch(e){m.style.color='var(--r)';m.textContent='الرمز غير صحيح.'}}
+function wipe(b){if(b.dataset.c){const n=P.name;P={ans:{},xp:0,days:{},best:{},name:n};save();settings()}else{b.dataset.c=1;b.textContent='اضغط مرة ثانية للتأكيد'}}
+
+/* quiz engine */
+let L=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startUnit(u){begin({kind:'unit',u,title:`الوحدة ${u}: ${UNITS[u-1]}`,ids:shuffle(unitIdx(u)),requeue:true})}
+function startExam(n,t){const pool=ALL.filter(i=>!t||(t==='tf')===isTF(Q[i]));begin({kind:'exam',n,t,title:t==='tf'?'اختبار صح وخطأ':t==='mc'?'اختبار اختيار من متعدد':n>=30?'الاختبار الشامل':'اختبار قصير',ids:shuffle(pool).slice(0,n),requeue:false})}
+function startQuick(){const w=shuffle(wrongIds()),un=shuffle(ALL.filter(i=>!(i in P.ans))),rest=shuffle(ALL.filter(i=>P.ans[i]===Q[i][3]));const ids=[...w,...un,...rest].slice(0,10);begin({kind:'quick',title:'المراجعة السريعة',ids,requeue:true})}
+function begin(o){page={unit:'units',exam:'exam',quick:'quick'}[o.kind]||page;nav();L=Object.assign(o,{queue:o.ids.slice(),total:o.ids.length,cleared:new Set(),first:{},sel:null,state:'ask',run:0,best:0,xp:0,retry:new Set()});window.scrollTo(0,0);draw()}
+function draw(){
+ const i=L.queue[0],[u,q,o,a,e]=Q[i],tf=isTF(Q[i]),st=L.state;
+ const op=(k,inner)=>{let c='';if(st==='ask'){if(L.sel===k)c='sel'}else c=k===a?'ok':k===L.sel?'bad':'fade';return `<button class="opt ${c}" ${st!=='ask'?'disabled':''} onclick="pick(${k})">${inner}</button>`};
+ const opts=tf?`<div class="opts tf">${o.map((t,k)=>op(k,`${k===0?I.ok:I.no}<span>${t}</span>`)).join('')}</div>`:`<div class="opts">${o.map((t,k)=>op(k,`<span class="k">${LET[k]}</span><span>${esc(t)}</span>`)).join('')}</div>`;
+ const g=st==='ok'?(L.first[i]&&!L.retry.has(i)?10:3):0;
+ main.innerHTML=`<div class="quiz"><div class="qtop"><button class="x" onclick="quit()" aria-label="خروج">${I.x.replace('<svg','<svg width="20" height="20"')}</button>
+  <div class="tt"><b>${L.title}</b><span>${L.cleared.size} من ${L.total}${L.run>=2?' · سلسلة '+L.run+' صح':''}</span></div></div>
+  <div class="qbar"><i style="width:${Math.max(L.cleared.size/L.total*100,2)}%"></i></div>
+  <div class="qcard"><div class="qmeta"><span class="tag p">${tf?'صح أو خطأ':'اختيار من متعدد'}${L.kind!=='unit'?' · الوحدة '+u:''}</span><span style="color:var(--mute);font-size:.84rem">${L.cleared.size+1} / ${L.total}</span></div>
+   ${L.retry.has(i)?`<div class="again">${I.redo.replace('<svg','<svg width="14" height="14"')} رجع لك لأنك أخطأت فيه</div>`:''}
+   <p class="qtext">${esc(q)}</p>${opts}
+   ${st!=='ask'?`<div class="verdict ${st}"><b>${st==='ok'?I.ok.replace('<svg','<svg width="18" height="18"')+' إجابة صحيحة':I.no.replace('<svg','<svg width="18" height="18"')+' الإجابة الصحيحة: '+esc(o[a])}${g?`<span class="plus" dir="ltr">+${g}</span>`:''}</b><p>${esc(e)}</p></div>`:''}
+   <div class="qact">${st==='ask'?`<button class="btn p" ${L.sel==null?'disabled':''} onclick="check()">تحقق</button>`:`<button class="btn p" id="nx" onclick="next()">${L.queue.length===1&&(st==='ok'||!L.requeue)?'النتيجة':'التالي'}</button>`}</div></div>
+  <div class="kbd">على الكمبيوتر: الأرقام 1 إلى ${o.length} للاختيار، وEnter للتحقق</div></div>`;
+ const n=document.getElementById('nx');if(n)n.focus({preventScroll:true});
+}
+function pick(k){if(L.state!=='ask')return;L.sel=k;draw()}
+function check(){if(L.sel==null||L.state!=='ask')return;const i=L.queue[0],a=Q[i][3],ok=L.sel===a;
+ if(!(i in L.first)){L.first[i]=ok;if(L.kind!=='exam'||!(i in P.ans))P.ans[i]=L.sel;if(ok)P.ans[i]=a}else if(ok&&L.kind!=='exam')P.ans[i]=a;
+ if(ok){L.run++;L.best=Math.max(L.best,L.run);L.xp+=L.first[i]&&!L.retry.has(i)?10:3}else L.run=0;
+ L.state=ok?'ok':'bad';tone(ok);save();draw()}
+function next(){const i=L.queue.shift();if(L.state==='ok'||!L.requeue)L.cleared.add(i);else{L.queue.push(i);L.retry.add(i)}
+ L.sel=null;L.state='ask';if(!L.queue.length)return result();draw();window.scrollTo(0,0)}
+function quit(){openModal(`<h3>تطلع من الاختبار؟</h3><p>إجاباتك المؤكدة محفوظة، لكن نقاط هذه الجلسة ما تنحسب إلا لو كملتها.</p><div class="brow"><button class="btn p" onclick="closeModal()">كمّل</button><button class="btn l" onclick="closeModal();go(page)">اطلع</button></div>`)}
+function result(){
+ L.state='end';const n=L.total,c=Object.values(L.first).filter(Boolean).length,pc=Math.round(c/n*100);
+ if(pc===100)L.xp+=10;P.xp+=L.xp;const t=dkey(new Date());P.days[t]=(P.days[t]||0)+L.xp;if(L.kind==='unit')P.best[L.u]=Math.max(P.best[L.u]||0,pc);save();
+ const wr=Object.keys(L.first).filter(i=>!L.first[i]).map(Number),good=pc>=80,nu=L.kind==='unit'&&L.u<UNITS.length?L.u+1:0;
+ const again=L.kind==='unit'?`startUnit(${L.u})`:L.kind==='exam'?`startExam(${L.n},${L.t?`'${L.t}'`:'undefined'})`:'startQuick()';
+ main.innerHTML=`<div class="result"><div class="bigring">${ring(pc,good?'var(--g)':'var(--p)',10)}<b>${pc}%</b></div>
+  <h2>${pc===100?'ممتاز! بدون أي خطأ':good?'أداء رائع':'كل محاولة تقربك'}</h2><p>${L.title} · ${c} من ${n} صح من أول محاولة</p>
+  <div class="rgrid"><div><b dir="ltr">+${L.xp}</b><span>نقطة</span></div><div><b>${L.best}</b><span>أطول سلسلة</span></div><div><b>${pct(ALL)}%</b><span>إتقانك للمقرر</span></div></div>
+  ${wr.length?`<h3 style="text-align:right;font-size:1rem;margin:0 0 8px">راجع اللي غلطت فيه</h3>${wr.map(i=>`<div class="lsn">${esc(Q[i][1])}<b>${esc(Q[i][2][Q[i][3]])}</b></div>`).join('')}`:''}
+  <div class="ract">${nu?`<button class="btn p" onclick="startUnit(${nu})">الوحدة التالية: ${UNITS[nu-1]}</button>`:''}
+   <button class="btn ${nu?'l':'p'}" onclick="${again}">${L.kind==='exam'?'اختبار جديد':'أعد المحاولة'}</button><button class="btn l" onclick="go('home')">الرئيسية</button></div></div>`;
+ window.scrollTo(0,0);if(good)confetti();
+}
+function confetti(){const c=document.getElementById('conf'),cols=['#6c5ce7','#8b7cf6','#2fb171','#f2a93b','#3b8bea','#d46bd8'];c.innerHTML='';for(let k=0;k<70;k++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[k%cols.length];e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.4+'s';c.appendChild(e)}setTimeout(()=>c.innerHTML='',3800)}
+document.addEventListener('keydown',e=>{if(!L||L.state==='end'||document.getElementById('modal').classList.contains('show'))return;if(e.target.tagName==='INPUT')return;
+ if(L.state==='ask'){const n=Q[L.queue[0]][2].length,d=parseInt(e.key,10);if(d>=1&&d<=n){pick(d-1);return}if(e.key==='Enter'&&L.sel!=null){e.preventDefault();check()}}else if(e.key==='Enter'){e.preventDefault();next()}});
+const modal=document.getElementById('modal'),mbox=document.getElementById('mbox');
+function openModal(h){mbox.innerHTML=h;modal.classList.add('show')}
+function closeModal(){modal.classList.remove('show')}
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+
+function render(){nav();window.scrollTo(0,0);({home,units,exam:examPage,progress,quick:()=>{startQuick()},bank,settings}[page]||home)()}
+function fromHash(){const h=location.hash.replace('#','');page=PAGES.some(p=>p[0]===h)?h:'home';if(page==='quick'){nav();startQuick();return}L=null;render()}
+window.addEventListener('hashchange',()=>{if(!L)fromHash()});
+fromHash();
+</script>
+</body>
+</html>
